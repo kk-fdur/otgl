@@ -117,7 +117,7 @@ const astroBox = makeSubDetail(leftPanel, "✨ 2人の天体アスペクト（�
 const rightPanel = makePanel("🌌 シナストリー二重円（内：あなた／外：お相手）");
 const wrap = document.createElement("div");
 wrap.className = "chart-wrapper";
-const svg = document.createElementNS("w3.org", "svg");
+const svg = document.createElementNS("http://w3.org", "svg");
 svg.id = "synastryChart";
 svg.setAttribute("viewBox", "0 0 420 420");
 wrap.appendChild(svg);

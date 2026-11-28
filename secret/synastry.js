@@ -3,10 +3,11 @@ const bp2 = document.getElementById("birthPlace2");
 if (bp1 && bp2) {
   bp2.innerHTML = '<option value="35.68,139.77" selected>不明（標準）</option>' + bp1.innerHTML;
 }
-function addBox(parent, htmlStr, isLast) {
+function addBox(parent, textStr, isLast) {
 const div = document.createElement("div");
 if (!isLast) div.className = "sync-item";
-div.innerHTML = htmlStr;
+div.style.whiteSpace = "pre-line";
+div.textContent = textStr;
 parent.appendChild(div);
 }
 function makePanel(titleText) {
@@ -117,9 +118,14 @@ const astroBox = makeSubDetail(leftPanel, "✨ 2人の天体アスペクト（�
 const rightPanel = makePanel("🌌 シナストリー二重円（内：あなた／外：お相手）");
 const wrap = document.createElement("div");
 wrap.className = "chart-wrapper";
-const svg = document.createElementNS("http://w3.org", "svg");
+const svg = document.createElementNS("w3.org", "svg");
 svg.id = "synastryChart";
 svg.setAttribute("viewBox", "0 0 420 420");
+svg.setAttribute("width", "380");
+svg.setAttribute("height", "380");
+svg.style.width = "100%";
+svg.style.maxWidth = "380px";
+svg.style.height = "auto";
 wrap.appendChild(svg);
 const legend = document.createElement("div");
 legend.className = "chart-legend";
@@ -176,11 +182,11 @@ p2List.forEach(function(p2) {
 if (aspIds.indexOf(p2.id) === -1) return;
 let diff = Math.abs(p1.lon - p2.lon);
 if (diff > 180) diff = 360 - diff;
-if (diff <= 5) hits.push("🌟 合（0°）：あなたの" + p1.name + " × お相手の" + p2.name + " ／ 二つのエネルギーがひとつに溶け合い、強い縁と一体感を生み出します。");
-else if (Math.abs(diff - 120) <= 5) hits.push("💙 調和（120°）：あなたの" + p1.name + " × お相手の" + p2.name + " ／ 自然に波長が合い、お互いの長所を伸びやかに引き出し合える幸運の配置です。");
-else if (Math.abs(diff - 60) <= 4) hits.push("💚 協力（60°）：あなたの" + p1.name + " × お相手の" + p2.name + " ／ 会話や共同作業を通じて楽しいアイデアが生まれ、軽やかに協力し合える関係です。");
-else if (Math.abs(diff - 180) <= 5) hits.push("🔥 対向（180°）：あなたの" + p1.name + " × お相手の" + p2.name + " ／ 正反対の性質ゆえに強く惹かれ合い、自分にない視点や情熱を与えてくれる配置です。");
-else if (Math.abs(diff - 90) <= 4) hits.push("⚡ 刺激（90°）：あなたの" + p1.name + " × お相手の" + p2.name + " ／ 価値観の違いが心地よい刺激となり、お互いの枠を打ち破って成長させてくれる学びの配置です。");
+if (diff <= 5) hits.push("🌟 合（0°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n二つのエネルギーがひとつに溶け合い、理屈を超えた強い縁と一体感を生み出します。");
+else if (Math.abs(diff - 120) <= 5) hits.push("💙 調和（120°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n自然に波長が合い、お互いの長所を伸びやかに引き出し合える幸運の配置です。");
+else if (Math.abs(diff - 60) <= 4) hits.push("💚 協力（60°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n会話や共同作業を通じて楽しいアイデアが生まれ、軽やかに協力し合える関係です。");
+else if (Math.abs(diff - 180) <= 5) hits.push("🔥 対向（180°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n正反対の性質ゆえに強く惹かれ合い、自分にない視点や情熱を与えてくれる配置です。");
+else if (Math.abs(diff - 90) <= 4) hits.push("⚡ 刺激（90°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n価値観の違いが心地よい刺激となり、お互いの枠を打ち破って成長させてくれる学びの配置です。");
 });
 });
 if (hits.length > 0) {

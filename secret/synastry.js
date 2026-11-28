@@ -194,12 +194,16 @@ for (let i = 0; i < p1List.length; i++) {
 const p1 = p1List.at(i), p2 = p2List.at(i), s1 = Math.floor(p1.lon / 30), s2 = Math.floor(p2.lon / 30);
 const d1Hit = DIGNITY_RULES.find(function(r) { return r.id === p1.id && r.sign === s1; });
 const d2Hit = DIGNITY_RULES.find(function(r) { return r.id === p2.id && r.sign === s2; });
-if (d1Hit) d1List.push("・" + p1.name + " in " + SIGNS.at(s1) + "【" + d1Hit.type + "】：" + d1Hit.desc);
-if (d2Hit) d2List.push("・" + p2.name + " in " + SIGNS.at(s2) + "【" + d2Hit.type + "】：" + d2Hit.desc);
+if (d1Hit) d1List.push(p1.name + " in " + SIGNS.at(s1) + "【" + d1Hit.type + "】：" + d1Hit.desc);
+if (d2Hit) d2List.push(p2.name + " in " + SIGNS.at(s2) + "【" + d2Hit.type + "】：" + d2Hit.desc);
 const tr = document.createElement("tr");
 const td1 = document.createElement("td");
 td1.className = "planet-name";
-td1.textContent = p1.name + "（" + p1.role + "）";
+td1.textContent = p1.name;
+const sp = document.createElement("span");
+sp.className = "planet-role";
+sp.textContent = p1.role;
+td1.appendChild(sp);
 const td2 = document.createElement("td");
 td2.textContent = SIGNS.at(s1) + " " + (p1.lon % 30).toFixed(1) + "°";
 const td3 = document.createElement("td");
@@ -209,8 +213,29 @@ tr.appendChild(td2);
 tr.appendChild(td3);
 tbody.appendChild(tr);
 }
-addBox(digBox, "👑【あなた】の星の品位： " + (d1List.length > 0 ? d1List.join(" ／ ") : "突出した品位の偏りはなく、各星座の個性を穏やかに発揮する柔軟な配置です。"), false);
-addBox(digBox, "👑【お相手】の星の品位： " + (d2List.length > 0 ? d2List.join(" ／ ") : "突出した品位の偏りはなく、各星座の個性を穏やかに発揮する柔軟な配置です。"), true);
+function renderDigBlock(title, list, isLast) {
+const wrapDiv = document.createElement("div");
+if (!isLast) wrapDiv.className = "sync-item";
+const head = document.createElement("strong");
+head.textContent = title;
+wrapDiv.appendChild(head);
+if (list.length > 0) {
+list.forEach(function(txt) {
+const card = document.createElement("div");
+card.className = "dig-card";
+card.textContent = txt;
+wrapDiv.appendChild(card);
+});
+} else {
+const p = document.createElement("p");
+p.style.margin = "4px 0 0";
+p.textContent = "突出した品位の偏りはなく、各星座の個性を穏やかに発揮する柔軟な配置です。";
+wrapDiv.appendChild(p);
+}
+digBox.appendChild(wrapDiv);
+}
+renderDigBlock("👑【あなた】の星の品位（" + d1List.length + "個）", d1List, false);
+renderDigBlock("👑【お相手】の星の品位（" + d2List.length + "個）", d2List, true);
 document.getElementById("resultsArea").style.display = "none";
 synArea.style.display = "grid";
 synArea.classList.add("is-visible");

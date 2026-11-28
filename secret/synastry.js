@@ -1,7 +1,8 @@
 const bp1 = document.getElementById("birthPlace");
 const bp2 = document.getElementById("birthPlace2");
 if (bp1 && bp2) {
-  bp2.innerHTML = '<option value="35.68,139.77" selected>不明（標準）</option>' + bp1.innerHTML;
+bp2.innerHTML = bp1.innerHTML;
+bp2.selectedIndex = bp1.selectedIndex;
 }
 function addBox(parent, textStr, isLast) {
 const div = document.createElement("div");
@@ -95,10 +96,14 @@ svg.appendChild(txt);
 drawRing(p1List, rP1, "#1c1e29", "#d4af37", "#ffe082");
 drawRing(p2List, rP2, "#251f38", "#8a75d6", "#e1bee7");
 }
-function getBaseSignFromInput(jd, hVal, placeId, pList) {
+function getBaseSignSafe(jd, hVal, placeId, pList) {
 if (hVal !== "") {
-const coords = document.getElementById(placeId).value.split(",");
+const el = document.getElementById(placeId);
+if (el && el.value && el.value.indexOf(",") !== -1) {
+const coords = el.value.split(",");
 return Math.floor(calcAscendant(jd, parseFloat(coords.at(0)), parseFloat(coords.at(1))) / 30);
+}
+return Math.floor(calcAscendant(jd, 34.69, 135.50) / 30);
 }
 return Math.floor(pList.find(function(p) { return p.id === "sun"; }).lon / 30);
 }
@@ -159,21 +164,21 @@ const p1List = calcPlanets(jd1);
 const h2Val = document.getElementById("hour2").value.trim(), min2Val = document.getElementById("minute2").value.trim();
 const jd2 = getJulianDay(y2, m2, d2, h2Val !== "" ? parseInt(h2Val, 10) : 12, (h2Val !== "" && min2Val !== "") ? parseInt(min2Val, 10) : 0);
 const p2List = calcPlanets(jd2);
-const baseSign1 = getBaseSignFromInput(jd1, h1Val, "birthPlace", p1List);
-const baseSign2 = getBaseSignFromInput(jd2, h2Val, "birthPlace2", p2List);
+const baseSign1 = getBaseSignSafe(jd1, h1Val, "birthPlace", p1List);
+const baseSign2 = getBaseSignSafe(jd2, h2Val, "birthPlace2", p2List);
 renderSynastryChart(svg, p1List, p2List, baseSign1);
-addBox(numBox, "💫 2人の関係数「" + relNum + "」 × 第" + relHouse + "ハウス連動： " + getRelationNumberText(relNum) + "（あなたの第" + relHouse + "ハウス・" + SIGNS.at((baseSign1 + relHouse - 1) % 12) + "が活性化します）", false);
-addBox(numBox, "🌟 本質の相性（現在数 " + life1 + " × " + life2 + "）： " + getNumComp(life1, life2, "魂の軸"), false);
-addBox(numBox, "🌱 自然体の相性（過去数 " + past1 + " × " + past2 + "）： " + getNumComp(past1, past2, "素の空気感"), false);
-addBox(numBox, "🚀 未来の相性（未来数 " + fut1 + " × " + fut2 + "）： " + getNumComp(fut1, fut2, "目指す方向"), true);
+addBox(numBox, "💫 2人の関係数「" + relNum + "」 × 第" + relHouse + "ハウス連動\n" + getRelationNumberText(relNum) + "\n▶ あなたの第" + relHouse + "ハウス（" + SIGNS.at((baseSign1 + relHouse - 1) % 12) + "）のテーマが活性化します。", false);
+addBox(numBox, "🌟 本質の相性（現在数 " + life1 + " × " + life2 + "）\n" + getNumComp(life1, life2, "魂の軸"), false);
+addBox(numBox, "🌱 自然体の相性（過去数 " + past1 + " × " + past2 + "）\n" + getNumComp(past1, past2, "素の空気感"), false);
+addBox(numBox, "🚀 未来の相性（未来数 " + fut1 + " × " + fut2 + "）\n" + getNumComp(fut1, fut2, "目指す方向"), true);
 const sun2H = ((Math.floor(p2List.find(function(x) { return x.id === "sun"; }).lon / 30) - baseSign1 + 12) % 12) + 1;
 const venus2H = ((Math.floor(p2List.find(function(x) { return x.id === "venus"; }).lon / 30) - baseSign1 + 12) % 12) + 1;
 const sun1H = ((Math.floor(p1List.find(function(x) { return x.id === "sun"; }).lon / 30) - baseSign2 + 12) % 12) + 1;
 const moon1H = ((Math.floor(p1List.find(function(x) { return x.id === "moon"; }).lon / 30) - baseSign2 + 12) % 12) + 1;
-addBox(houseBox, "【相手→あなた】お相手の太陽 ☉ → あなたの第" + sun2H + "ハウス： " + getSynHouseText(sun2H), false);
-addBox(houseBox, "【相手→あなた】お相手の金星 ♀ → あなたの第" + venus2H + "ハウス： " + getSynHouseText(venus2H), false);
-addBox(houseBox, "【あなた→相手】あなたの太陽 ☉ → お相手の第" + sun1H + "ハウス： " + getSynHouseText(sun1H), false);
-addBox(houseBox, "【あなた→相手】あなたの月 ☽ → お相手の第" + moon1H + "ハウス： " + getSynHouseText(moon1H), true);
+addBox(houseBox, "【相手→あなた】お相手の太陽 ☉ → あなたの第" + sun2H + "ハウス\n" + getSynHouseText(sun2H), false);
+addBox(houseBox, "【相手→あなた】お相手の金星 ♀ → あなたの第" + venus2H + "ハウス\n" + getSynHouseText(venus2H), false);
+addBox(houseBox, "【あなた→相手】あなたの太陽 ☉ → お相手の第" + sun1H + "ハウス\n" + getSynHouseText(sun1H), false);
+addBox(houseBox, "【あなた→相手】あなたの月 ☽ → お相手の第" + moon1H + "ハウス\n" + getSynHouseText(moon1H), true);
 const hits = new Array();
 const aspIds = "sun,moon,mercury,venus,mars,jupiter,saturn";
 p1List.forEach(function(p1) {

@@ -1,8 +1,27 @@
 const bp1 = document.getElementById("birthPlace");
 const bp2 = document.getElementById("birthPlace2");
 if (bp1 && bp2) {
-bp2.innerHTML = bp1.innerHTML;
-bp2.selectedIndex = bp1.selectedIndex;
+const opt = document.createElement("option");
+opt.value = "35.68,139.77";
+opt.textContent = "不明（標準）";
+bp2.innerHTML = "";
+bp2.appendChild(opt);
+bp2.insertAdjacentHTML("beforeend", bp1.innerHTML);
+bp2.selectedIndex = 0;
+}
+function getRelTextSafe(relNum) {
+if (relNum === 1) return "【関係数1：新しい世界を切り拓く共創パートナー】二人で一緒に新しい目標へ踏み出すことで運気が加速する組み合わせです。";
+if (relNum === 2) return "【関係数2：心を癒やし合う穏やかな調和】言葉にしなくても気持ちを察し合い、優しく支え合える安心感に満ちた関係です。";
+if (relNum === 3) return "【関係数3：笑顔と創造性が溢れるエンターテイナー】一緒にいるだけで楽しく、趣味や創作、会話から次々と喜びが生まれます。";
+if (relNum === 4) return "【関係数4：揺るぎない信頼と安心の基盤】誠実に絆を積み上げ、現実的な生活や仕事面でも頼もしいパートナーシップを築けます。";
+if (relNum === 5) return "【関係数5：刺激と冒険を分かち合う自由な風】お互いの世界を広げ合い、マンネリ知らずで新鮮な体験を楽しめる関係です。";
+if (relNum === 6) return "【関係数6：深い愛情と美意識で育み合う関係】家族や大切な仲間のように思いやりを注ぎ合い、心地よい空間を共に創れます。";
+if (relNum === 7) return "【関係数7：魂の真理を語り合う精神的パートナー】表面的な付き合いを超え、お互いの内面や哲学を深く尊重し合える知的な関係です。";
+if (relNum === 8) return "【関係数8：現実を動かし豊かさを生み出す最強タッグ】お互いの情熱と実行力が掛け合わさり、大きな目標や豊かさを実現できます。";
+if (relNum === 9) return "【関係数9：すべてを受け入れ癒やす無償の愛】広い心でお互いの違いを包み込み、一緒にいることで心が浄化される深いご縁です。";
+if (relNum === 11) return "【関係数11：直感とインスピレーションで繋がる魂の縁】理屈を超えたシンクロニシティが多く、お互いに高い気づきを与え合います。";
+if (relNum === 22) return "【関係数22：大きな夢を現実に形にするマスタータッグ】二人で力を合わせることで、一人では成し遂げられないスケールの大きな夢を叶えます。";
+return "【関係数33：常識を超えた無償の愛と癒やしの関係】ただ一緒にいるだけで周囲まで明るく照らすような、温かくスケールの大きなご縁です。";
 }
 function addBox(parent, textStr, isLast) {
 const div = document.createElement("div");
@@ -167,7 +186,7 @@ const p2List = calcPlanets(jd2);
 const baseSign1 = getBaseSignSafe(jd1, h1Val, "birthPlace", p1List);
 const baseSign2 = getBaseSignSafe(jd2, h2Val, "birthPlace2", p2List);
 renderSynastryChart(svg, p1List, p2List, baseSign1);
-addBox(numBox, "💫 2人の関係数「" + relNum + "」 × 第" + relHouse + "ハウス連動\n" + getRelationNumberText(relNum) + "\n▶ あなたの第" + relHouse + "ハウス（" + SIGNS.at((baseSign1 + relHouse - 1) % 12) + "）のテーマが活性化します。", false);
+addBox(numBox, "💫 2人の関係数「" + relNum + "」 × 第" + relHouse + "ハウス連動\n" + getRelTextSafe(relNum) + "\n▶ あなたの第" + relHouse + "ハウス（" + SIGNS.at((baseSign1 + relHouse - 1) % 12) + "）のテーマが活性化します。", false);
 addBox(numBox, "🌟 本質の相性（現在数 " + life1 + " × " + life2 + "）\n" + getNumComp(life1, life2, "魂の軸"), false);
 addBox(numBox, "🌱 自然体の相性（過去数 " + past1 + " × " + past2 + "）\n" + getNumComp(past1, past2, "素の空気感"), false);
 addBox(numBox, "🚀 未来の相性（未来数 " + fut1 + " × " + fut2 + "）\n" + getNumComp(fut1, fut2, "目指す方向"), true);

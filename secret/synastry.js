@@ -17,7 +17,7 @@ div.textContent = textStr;
 parent.appendChild(div);
 }
 function renderSynastryChart(svg, p1List, p2List, baseSign1) {
-const ns = "w3.org";
+const ns = svg.namespaceURI;
 svg.innerHTML = "";
 const cx = 210, cy = 210, rOut = 195, rSign = 165, rP2 = 142, rP1 = 108, rAsp = 82;
 function el(tag, attrs) {
@@ -96,59 +96,21 @@ const y2 = parseInt(document.getElementById("year2").value, 10), m2 = parseInt(d
 document.getElementById("resultsArea").style.display = "none";
 synArea.style.display = "grid";
 synArea.classList.add("is-visible");
-synArea.innerHTML = "";
+const numBox = document.getElementById("sNum");
+const houseBox = document.getElementById("sHouse");
+const astroBox = document.getElementById("sAstro");
+const tbody = document.getElementById("sBody");
+const digBox = document.getElementById("sDig");
+const synSvg = document.getElementById("synChart");
+numBox.innerHTML = "";
+houseBox.innerHTML = "";
+astroBox.innerHTML = "";
+tbody.innerHTML = "";
+digBox.innerHTML = "";
 if (isNaN(y1) || isNaN(m1) || isNaN(d1) || isNaN(y2) || isNaN(m2) || isNaN(d2)) {
-synArea.innerHTML = '⚠️ 入力確認あなたとお相手、両方の生年月日（年・月・日）を入力してから「鑑定する」を押してください。';
+addBox(numBox, "⚠️ あなたとお相手、両方の生年月日（年・月・日）を入力してから「鑑定する」を押してください。", true);
 return;
 }
-const leftPanel = document.createElement("div");
-leftPanel.className = "panel";
-leftPanel.innerHTML = '💞 数秘 × 星の相性リーディング🏠 お互いの星が照らし合うハウス✨ 2人の天体アスペクト';
-const rightPanel = document.createElement("div");
-rightPanel.className = "panel";
-const rH2 = document.createElement("h2");
-rH2.textContent = "🌌 シナストリー二重円（内：あなた／外：お相手）";
-rightPanel.appendChild(rH2);
-const wrap = document.createElement("div");
-wrap.className = "chart-wrapper";
-const synSvg = document.createElementNS("w3.org", "svg");
-synSvg.id = "synChart";
-synSvg.setAttribute("viewBox", "0 0 420 420");
-synSvg.setAttribute("width", "380");
-synSvg.setAttribute("height", "380");
-synSvg.style.width = "100%";
-synSvg.style.maxWidth = "380px";
-synSvg.style.height = "auto";
-wrap.appendChild(synSvg);
-const leg = document.createElement("div");
-leg.className = "chart-legend";
-leg.textContent = "● 内円：あなた（金）　● 外円：お相手（紫）　― 青：調和　― 赤：強調";
-wrap.appendChild(leg);
-rightPanel.appendChild(wrap);
-const tbl = document.createElement("table");
-const thead = document.createElement("thead");
-const hTr = document.createElement("tr");
-new Array("天体・役割", "あなた", "お相手").forEach(function(h) {
-const th = document.createElement("th");
-th.textContent = h;
-hTr.appendChild(th);
-});
-thead.appendChild(hTr);
-tbl.appendChild(thead);
-const tbodyEl = document.createElement("tbody");
-tbodyEl.id = "sBody";
-tbl.appendChild(tbodyEl);
-rightPanel.appendChild(tbl);
-const dH3 = document.createElement("h3");
-dH3.className = "sub-heading";
-dH3.textContent = "👑 2人の天体の品位（高揚・本来の座）";
-rightPanel.appendChild(dH3);
-const dDiv = document.createElement("div");
-dDiv.className = "sync-detail";
-dDiv.id = "sDig";
-rightPanel.appendChild(dDiv);
-synArea.appendChild(leftPanel);
-synArea.appendChild(rightPanel);
 const past1 = calcNum(d1), past2 = calcNum(d2);
 const life1 = calcNum(String(y1).concat(String(m1), String(d1)).split("").reduce(function(a, b) { return a + Number(b); }, 0));
 const life2 = calcNum(String(y2).concat(String(m2), String(d2)).split("").reduce(function(a, b) { return a + Number(b); }, 0));
@@ -162,8 +124,7 @@ const jd2 = getJulianDay(y2, m2, d2, h2Val !== "" ? parseInt(h2Val, 10) : 12, (h
 const p2List = calcPlanets(jd2);
 const baseSign1 = getBaseSignSafe(jd1, h1Val, "birthPlace", p1List);
 const baseSign2 = getBaseSignSafe(jd2, h2Val, "birthPlace2", p2List);
-renderSynastryChart(document.getElementById("synChart"), p1List, p2List, baseSign1);
-const numBox = document.getElementById("sNum");
+renderSynastryChart(synSvg, p1List, p2List, baseSign1);
 addBox(numBox, "💫 2人の関係数「" + relNum + "」 × 第" + relHouse + "ハウス連動\n" + SYN_REL_MAP[relNum] + "\n▶ あなたの第" + relHouse + "ハウス（" + SIGNS.at((baseSign1 + relHouse - 1) % 12) + "）のテーマが活性化します。", false);
 addBox(numBox, "🌟 本質の相性（現在数 " + life1 + " × " + life2 + "）\n" + getNumComp(life1, life2, "魂の軸"), false);
 addBox(numBox, "🌱 自然体の相性（過去数 " + past1 + " × " + past2 + "）\n" + getNumComp(past1, past2, "素の空気感"), false);
@@ -172,7 +133,6 @@ const sun2H = ((Math.floor(p2List.find(function(x) { return x.id === "sun"; }).l
 const venus2H = ((Math.floor(p2List.find(function(x) { return x.id === "venus"; }).lon / 30) - baseSign1 + 12) % 12) + 1;
 const sun1H = ((Math.floor(p1List.find(function(x) { return x.id === "sun"; }).lon / 30) - baseSign2 + 12) % 12) + 1;
 const moon1H = ((Math.floor(p1List.find(function(x) { return x.id === "moon"; }).lon / 30) - baseSign2 + 12) % 12) + 1;
-const houseBox = document.getElementById("sHouse");
 addBox(houseBox, "【相手→あなた】お相手の太陽 ☉ → あなたの第" + sun2H + "ハウス\n" + SYN_HOUSE_MAP[sun2H], false);
 addBox(houseBox, "【相手→あなた】お相手の金星 ♀ → あなたの第" + venus2H + "ハウス\n" + SYN_HOUSE_MAP[venus2H], false);
 addBox(houseBox, "【あなた→相手】あなたの太陽 ☉ → お相手の第" + sun1H + "ハウス\n" + SYN_HOUSE_MAP[sun1H], false);
@@ -191,14 +151,13 @@ else if (Math.abs(diff - 180) <= 5) hits.push("🔥 対向（180°）：あな�
 else if (Math.abs(diff - 90) <= 4) hits.push("⚡ 刺激（90°）：あなたの" + p1.name + " × お相手の" + p2.name + "\n価値観の違いが心地よい刺激となり、お互いの枠を打ち破って成長させてくれる学びの配置です。");
 });
 });
-const astroBox = document.getElementById("sAstro");
 if (hits.length > 0) {
 const showHits = hits.slice(0, 10);
 showHits.forEach(function(t, idx) { addBox(astroBox, t, idx === showHits.length - 1); });
 } else {
 addBox(astroBox, "強い衝突が少なく、お互いのペースを尊重しながら穏やかに付き合える静かなご縁です。", true);
 }
-const tbody = document.getElementById("sBody"), d1List = new Array(), d2List = new Array();
+const d1List = new Array(), d2List = new Array();
 for (let i = 0; i < p1List.length; i++) {
 const p1 = p1List.at(i), p2 = p2List.at(i), s1 = Math.floor(p1.lon / 30), s2 = Math.floor(p2.lon / 30);
 const d1Hit = DIGNITY_RULES.find(function(r) { return r.id === p1.id && r.sign === s1; });
@@ -206,10 +165,22 @@ const d2Hit = DIGNITY_RULES.find(function(r) { return r.id === p2.id && r.sign =
 if (d1Hit) d1List.push(p1.name + " in " + SIGNS.at(s1) + "【" + d1Hit.type + "】：" + d1Hit.desc);
 if (d2Hit) d2List.push(p2.name + " in " + SIGNS.at(s2) + "【" + d2Hit.type + "】：" + d2Hit.desc);
 const tr = document.createElement("tr");
-tr.innerHTML = '' + p1.name + '' + p1.role + '' + SIGNS.at(s1) + ' ' + (p1.lon % 30).toFixed(1) + '°' + SIGNS.at(s2) + ' ' + (p2.lon % 30).toFixed(1) + '°';
+const td1 = document.createElement("td");
+td1.className = "planet-name";
+td1.textContent = p1.name;
+const sp = document.createElement("span");
+sp.className = "planet-role";
+sp.textContent = p1.role;
+td1.appendChild(sp);
+const td2 = document.createElement("td");
+td2.textContent = SIGNS.at(s1) + " " + (p1.lon % 30).toFixed(1) + "°";
+const td3 = document.createElement("td");
+td3.textContent = SIGNS.at(s2) + " " + (p2.lon % 30).toFixed(1) + "°";
+tr.appendChild(td1);
+tr.appendChild(td2);
+tr.appendChild(td3);
 tbody.appendChild(tr);
 }
-const digBox = document.getElementById("sDig");
 function renderDigBlock(title, list, isLast) {
 const wrapDiv = document.createElement("div");
 if (!isLast) wrapDiv.className = "sync-item";

@@ -1,1 +1,101 @@
-synastry
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12星座 相性診断 - こきょうの占い屋</title>
+    <link rel="icon" href="/otgl/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/otgl/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header-nav">
+        <a href="../index.html" class="back-link">← メニューに戻る</a>
+    </div>
+
+    <h1>💫 12星座 相性診断 💫</h1>
+    
+    <div class="zodiac-selector">
+        <p class="selector-label">① あなたの星座を選んでください</p>
+        <div class="zodiac-buttons" id="my-zodiac-buttons">
+            <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
+            <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
+            <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
+            <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
+            <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
+            <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
+            <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
+            <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
+            <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
+            <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
+            <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
+            <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+        </div>
+
+        <p class="selector-label second-label">② お相手の星座を選んでください</p>
+        <div class="zodiac-buttons" id="partner-zodiac-buttons">
+            <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
+            <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
+            <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
+            <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
+            <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
+            <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
+            <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
+            <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
+            <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
+            <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
+            <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
+            <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+        </div>
+    </div>
+
+    <div id="result-container" class="result-container hidden">
+        <div class="fortune-card">
+            <h2 id="pair-title"></h2>
+            
+            <div class="score-box">
+                <div class="main-score-wrap">
+                    <span class="score-label">総合相性度</span>
+                    <span id="total-score" class="score-value">--%</span>
+                </div>
+                <p id="catchphrase" class="catchphrase"></p>
+                <div class="sub-scores">
+                    <span>💕 恋愛 <strong id="love-score">--%</strong></span>
+                    <span>🤝 友情 <strong id="friend-score">--%</strong></span>
+                    <span>✨ 協力 <strong id="work-score">--%</strong></span>
+                </div>
+            </div>
+            
+            <div class="fortune-grid">
+                <div class="fortune-item">
+                    <h3>🌟 基本の相性・雰囲気</h3>
+                    <p id="general-text"></p>
+                </div>
+                <div class="fortune-item">
+                    <h3>💕 恋愛・距離が縮まるポイント</h3>
+                    <p id="love-text"></p>
+                </div>
+                <div class="fortune-item">
+                    <h3>🤝 友情・一緒に楽しむなら</h3>
+                    <p id="friend-text"></p>
+                </div>
+                <div class="fortune-item">
+                    <h3>🍀 2人のラッキーなアレコレ</h3>
+                    <p id="lucky-text"></p>
+                </div>
+            </div>
+
+            <div class="reset-area action-buttons">
+                <button id="swap-btn" class="btn btn-swap">⇄ 自分と相手を入れ替える</button>
+                <button id="reset-btn" class="btn btn-reset">別の組み合わせを占う</button>
+            </div>
+            <div id="result-privacy-note" class="privacy-note">
+                🔒 入力されたデータや占い結果は、どこにも送信されず安全に守られています。
+            </div>
+        </div>
+    </div>
+
+    <script src="match-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

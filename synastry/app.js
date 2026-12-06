@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const partnerButtons = document.querySelectorAll("#partner-zodiac-buttons .zodiac-btn");
 
     const resultContainer = document.getElementById("result-container");
-    const pairTitle = document.getElementById("pair-title");
+    const myZodiacDisplay = document.getElementById("my-zodiac-display");
+    const partnerZodiacDisplay = document.getElementById("partner-zodiac-display");
     const totalScore = document.getElementById("total-score");
     const catchphrase = document.getElementById("catchphrase");
     const loveScore = document.getElementById("love-score");
@@ -45,7 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const data = matchData[key];
         if (!data) return;
 
-        pairTitle.innerText = `${zodiacNames[selectedMyZodiac]} × ${zodiacNames[selectedPartnerZodiac]}`;
+        myZodiacDisplay.innerText = zodiacNames[selectedMyZodiac];
+        partnerZodiacDisplay.innerText = zodiacNames[selectedPartnerZodiac];
         totalScore.innerText = `${data.score}%`;
         catchphrase.innerText = `「${data.catchphrase}」`;
         loveScore.innerText = `${data.subScores.love}%`;

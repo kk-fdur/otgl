@@ -15,50 +15,66 @@
 
     <h1>💫 12星座 相性診断 💫</h1>
     
-    <div class="zodiac-selector">
-        <p class="selector-label">① あなたの星座を選んでください</p>
-        <div class="zodiac-buttons" id="my-zodiac-buttons">
-            <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
-            <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
-            <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
-            <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
-            <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
-            <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
-            <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
-            <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
-            <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
-            <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
-            <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
-            <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+    <!-- 左右2カラムの星座選択エリア -->
+    <div class="zodiac-selector-wrapper">
+        <div class="zodiac-column">
+            <p class="selector-label">① あなたの星座</p>
+            <div class="zodiac-buttons" id="my-zodiac-buttons">
+                <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
+                <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
+                <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
+                <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
+                <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
+                <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
+                <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
+                <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
+                <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
+                <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
+                <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
+                <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+            </div>
         </div>
 
-        <p class="selector-label second-label">② お相手の星座を選んでください</p>
-        <div class="zodiac-buttons" id="partner-zodiac-buttons">
-            <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
-            <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
-            <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
-            <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
-            <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
-            <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
-            <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
-            <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
-            <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
-            <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
-            <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
-            <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+        <div class="zodiac-column">
+            <p class="selector-label">② お相手の星座</p>
+            <div class="zodiac-buttons" id="partner-zodiac-buttons">
+                <button class="zodiac-btn" data-zodiac="0">♈ 牡羊座</button>
+                <button class="zodiac-btn" data-zodiac="1">♉ 牡牛座</button>
+                <button class="zodiac-btn" data-zodiac="2">♊ 双子座</button>
+                <button class="zodiac-btn" data-zodiac="3">♋ 蟹座</button>
+                <button class="zodiac-btn" data-zodiac="4">♌ 獅子座</button>
+                <button class="zodiac-btn" data-zodiac="5">♍ 乙女座</button>
+                <button class="zodiac-btn" data-zodiac="6">♎ 天秤座</button>
+                <button class="zodiac-btn" data-zodiac="7">♏ 蠍座</button>
+                <button class="zodiac-btn" data-zodiac="8">♐ 射手座</button>
+                <button class="zodiac-btn" data-zodiac="9">♑ 山羊座</button>
+                <button class="zodiac-btn" data-zodiac="10">♒ 水瓶座</button>
+                <button class="zodiac-btn" data-zodiac="11">♓ 魚座</button>
+            </div>
         </div>
     </div>
 
     <div id="result-container" class="result-container hidden">
         <div class="fortune-card">
-            <h2 id="pair-title"></h2>
-            
+            <!-- 左：自分 / 中央：総合% / 右：相手 -->
             <div class="score-box">
-                <div class="main-score-wrap">
-                    <span class="score-label">総合相性度</span>
-                    <span id="total-score" class="score-value">--%</span>
+                <div class="match-header">
+                    <div class="pair-side">
+                        <span class="side-role">あなた</span>
+                        <span id="my-zodiac-display" class="side-name">♈ 牡羊座</span>
+                    </div>
+                    <div class="main-score-wrap">
+                        <span class="score-label">総合相性度</span>
+                        <span id="total-score" class="score-value">--%</span>
+                    </div>
+                    <div class="pair-side">
+                        <span class="side-role">お相手</span>
+                        <span id="partner-zodiac-display" class="side-name">♌ 獅子座</span>
+                    </div>
                 </div>
+
                 <p id="catchphrase" class="catchphrase"></p>
+
                 <div class="sub-scores">
                     <span>💕 恋愛 <strong id="love-score">--%</strong></span>
                     <span>🤝 友情 <strong id="friend-score">--%</strong></span>
@@ -85,7 +101,7 @@
                 </div>
             </div>
 
-            <div class="reset-area action-buttons">
+            <div class="action-buttons">
                 <button id="swap-btn" class="btn btn-swap">⇄ 自分と相手を入れ替える</button>
                 <button id="reset-btn" class="btn btn-reset">別の組み合わせを占う</button>
             </div>

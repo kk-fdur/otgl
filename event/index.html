@@ -3,72 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>秘密 of イベント館 - こきょうの占い屋</title>
+    <title>秘密のイベント館 - こきょうの占い屋</title>
     <link rel="icon" href="/otgl/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/otgl/favicon.png">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* 12星座ボタンとアドバイス領域の基本スタイル */
-        .sign-selector {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin: 20px 0 10px;
-        }
-        @media (min-width: 480px) {
-            .sign-selector {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-        .sign-btn {
-            font-family: inherit;
-            padding: 12px 8px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--muted);
-            border-radius: 12px;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .sign-btn:hover {
-            color: var(--text);
-            border-color: var(--border);
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .sign-btn.active {
-            color: var(--text);
-            border-color: var(--accent);
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.12) 100%);
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-            font-weight: bold;
-            transform: translateY(-2px);
-        }
-        .personal-advice-box {
-            margin-top: 24px;
-            padding: 24px;
-            background: rgba(0, 0, 0, 0.25);
-            border-left: 4px solid var(--accent);
-            border-radius: 0 16px 16px 0;
-            text-align: left;
-            animation: fadeIn 0.4s ease-out;
-        }
-        .personal-advice-box h4 {
-            margin: 0 0 14px 0;
-            font-size: 1.1rem;
-            color: var(--text);
-            letter-spacing: 0.08em;
-        }
-        .advice-item {
-            margin: 8px 0;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
 </head>
 <body>
     <div class="header-nav">
@@ -101,24 +39,39 @@
 
             <!-- メッセージ本文（共通運勢） -->
             <div class="event-text-block">
-                <h3>📜 あなたへの限定託宣</h3>
+                <h3>📜 共通の託宣（運勢）</h3>
+                <!-- 共通運勢で引いたカード名の表示欄 -->
+                <div id="event-common-cards" class="common-drawn-cards hidden"></div>
                 <p id="event-content"></p>
             </div>
 
             <!-- 12星座の選択ボタンエリア -->
             <div class="event-text-block" style="margin-top: 30px;">
                 <h3>✨ あなたの星座の特別導き</h3>
-                <p class="subtitle" style="font-size: 0.9em; margin-bottom: 10px;">星座を選ぶと、この冬のラッキーアクションとアイテムが表示されます</p>
+                <p class="subtitle" style="font-size: 0.9em; margin-bottom: 10px;">星座を選ぶと、特別なラッキーアクションとアイテムが表示されます</p>
                 <div class="sign-selector" id="sign-selector">
                     <!-- JavaScriptでボタンが自動生成されます -->
                 </div>
             </div>
 
-            <!-- 選んだ星座のアドバイス表示エリア -->
+            <!-- 選んだ星座のアドバイス表示エリア（3つの独立枠） -->
             <div id="personal-advice" class="personal-advice-box hidden">
                 <h4 id="selected-sign-title">⏳座のあなたへ</h4>
-                <p id="lucky-action" class="advice-item">🎯 ラッキーアクション: </p>
-                <p id="lucky-item" class="advice-item">🔮 ラッキーアイテム: </p>
+
+                <div class="advice-item">
+                    <span class="advice-label">🎯 ラッキーアクション</span>
+                    <span id="lucky-action" class="advice-value"></span>
+                </div>
+
+                <div class="advice-item">
+                    <span class="advice-label">🔮 ラッキーアイテム</span>
+                    <span id="lucky-item" class="advice-value"></span>
+                </div>
+
+                <div id="drawn-card-box" class="advice-item hidden">
+                    <span class="advice-label">🃏 引いたカード</span>
+                    <span id="drawn-card" class="advice-value"></span>
+                </div>
             </div>
         </section>
 
@@ -135,7 +88,7 @@
         
         // 2. 「true」の時、ここを書き換えるだけで好きなイベントの画面を確認できます！
         // 対象キーワード: 'halloween', 'christmas', 'valentine', 'midsummer'
-        const testTarget = 'midsummer'; 
+        const testTarget = 'christmas'; 
 
         function checkEvent() {
             const now = new Date();
@@ -164,8 +117,18 @@
                 document.body.classList.add(activeEvent.themeClass);
                 document.getElementById('event-title').innerText = activeEvent.title;
                 document.getElementById('event-subtitle').innerText = activeEvent.subtitle;
-                document.getElementById('event-content').innerText = activeEvent.commonContent || activeEvent.content;
                 document.getElementById('event-used-cards').innerText = activeEvent.usedCards;
+
+                // 共通運勢で引いたカードの表示制御
+                const commonCardsEl = document.getElementById('event-common-cards');
+                if (activeEvent.commonCards) {
+                    commonCardsEl.innerText = activeEvent.commonCards;
+                    commonCardsEl.classList.remove('hidden');
+                } else {
+                    commonCardsEl.classList.add('hidden');
+                }
+
+                document.getElementById('event-content').innerText = activeEvent.commonContent || activeEvent.content;
                 
                 // 12星座ボタンを生成
                 generateSignButtons(activeEvent);
@@ -198,8 +161,18 @@
                     btn.classList.add('active');
 
                     document.getElementById('selected-sign-title').innerText = `✨ ${signData.name}のあなたへの導き`;
-                    document.getElementById('lucky-action').innerText = `🎯 ラッキーアクション: ${signData.action}`;
-                    document.getElementById('lucky-item').innerText = `🔮 ラッキーアイテム: ${signData.item}`;
+
+                    document.getElementById('lucky-action').innerText = signData.action;
+                    document.getElementById('lucky-item').innerText = signData.item;
+
+                    // 引いたカードの表示制御
+                    const drawnCardBoxEl = document.getElementById('drawn-card-box');
+                    if (signData.card) {
+                        document.getElementById('drawn-card').innerText = signData.card;
+                        drawnCardBoxEl.classList.remove('hidden');
+                    } else {
+                        drawnCardBoxEl.classList.add('hidden');
+                    }
                     
                     document.getElementById('personal-advice').classList.remove('hidden');
                 });

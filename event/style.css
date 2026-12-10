@@ -34,6 +34,7 @@ body.theme-valentine {
     --border: rgba(255, 182, 193, 0.45); /* ピンク */
     --accent: #ff94b4; /* スイートピンク */
 }
+
 /* ☀️ ミッドサマー（夏至）専用カラー */
 body.theme-midsummer {
     --bg: #0b192c; /* 妖精が舞う深夜のディープブルー */
@@ -53,7 +54,7 @@ body {
     color: var(--text);
     font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
     letter-spacing: 0.04em;
-    transition: background 0.5s ease; /* 色が滑らかに変わる */
+    transition: background 0.5s ease;
 }
 
 .header-nav { width: min(100%, 1100px); margin: 0 auto; padding: 24px 20px 10px; }
@@ -83,40 +84,88 @@ h1 { margin: 12px 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing:
     background: var(--panel); border: 2px solid var(--border); border-radius: 24px;
     padding: 34px 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.5);
 }
+
+/* 使用カードボックス（左寄せ・改行対応・1行目強調） */
 .event-cards-box {
-    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px; margin-bottom: 30px; font-weight: bold; color: var(--accent); font-size: 1.05rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 30px;
+    text-align: left;
 }
-.event-text-block { text-align: left; background: rgba(0,0,0,0.2); padding: 24px; border-radius: 16px; margin-bottom: 24px; }
-.event-text-block h3 { margin: 0 0 14px 0; font-size: 1.15rem; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
-.event-text-block p { margin: 0; line-height: 1.9; font-size: 16px; overflow-wrap: anywhere; word-break: keep-all; }
-.event-used-cards-text { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 0; text-align: right; }
-
-.site-privacy-note { margin-top: 40px; padding: 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; font-size: 0.8rem; color: var(--muted); }
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.05); opacity: 0.9; }
+.event-used-cards-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: left;
 }
+.event-used-cards-text::first-line {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--accent);
+    line-height: 2.2;
+}
+
+/* メッセージ本文ブロック */
+.event-text-block {
+    text-align: left;
+    background: rgba(0,0,0,0.2);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+.event-text-block h3 {
+    margin: 0 0 14px 0;
+    font-size: 1.15rem;
+    color: var(--accent);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+}
+.event-text-block p {
+    margin: 0;
+    line-height: 1.9;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+#event-content {
+    white-space: pre-line;
+    text-align: left;
+}
+
+/* 共通運勢で引いたカードの表示欄 */
+.common-drawn-cards {
+    margin: 12px 0 16px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    text-align: left;
+    white-space: pre-line;
+    color: var(--text);
+}
+
 /* ==========================================
-   ✨ 12星座選択ボタン＆アドバイスエリアのデザイン（中央寄せ版）
-========================================== */
+   ✨ 12星座選択ボタン＆アドバイスエリア（左寄せ・独立枠版）
+   ========================================== */
 
-/* 12星座ボタンが並ぶグリッド。スマホ時は3列、iPad/PC時は4列に自動調整 */
 .sign-selector {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin: 20px 0 10px;
 }
-
 @media (min-width: 480px) {
     .sign-selector {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
-/* 通常時の星座ボタン。今のフォントやボーダーに合わせる */
 .sign-btn {
     font-family: inherit;
     padding: 12px 8px;
@@ -128,14 +177,11 @@ h1 { margin: 12px 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing:
     cursor: pointer;
     transition: all 0.3s ease;
 }
-
-/* ホバーした時と、選択されて光っている時のデザイン */
 .sign-btn:hover {
     color: var(--text);
     border-color: var(--border);
     background: rgba(255, 255, 255, 0.08);
 }
-
 .sign-btn.active {
     color: var(--text);
     border-color: var(--accent);
@@ -145,35 +191,60 @@ h1 { margin: 12px 0 10px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing:
     transform: translateY(-2px);
 }
 
-/* 選んだ星座のアドバイスが滑り出てくる箱（強制中央寄せ版） */
+/* 選んだ星座のアドバイス全体枠（上部と左側にアクセント色＋左寄せ） */
 .personal-advice-box {
     margin-top: 24px;
-    padding: 24px;
+    padding: 20px;
     background: rgba(0, 0, 0, 0.25);
-    border-radius: 16px;
-    border: 1px solid var(--border); 
-    border-top: 3px solid var(--accent); /* おしゃれな太ライン */
-    
-    /* 🌟 ここを !important 付きの中央寄せに書き換えます */
-    text-align: center !important; 
-    
+    border-top: 3px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 16px 16px 16px;
+    text-align: left;
     animation: fadeIn 0.4s ease-out;
 }
-
 .personal-advice-box h4 {
-    margin: 0 0 14px 0;
+    margin: 0 0 16px 0;
     font-size: 1.1rem;
     color: var(--text);
     letter-spacing: 0.08em;
+    text-align: left;
 }
 
+/* 3つの項目（アクション・アイテム・カード）それぞれの独立枠 */
 .advice-item {
-    margin: 8px 0;
+    margin: 0 0 12px 0;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
     font-size: 0.95rem;
-    line-height: 1.8;
+    line-height: 1.7;
+    text-align: left;
+}
+.advice-item:last-child {
+    margin-bottom: 0;
+}
+.advice-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+.advice-value {
+    display: block;
+    color: var(--text);
 }
 
-/* 箱が出る時のふわっとしたアニメーション */
+.site-privacy-note { margin-top: 40px; padding: 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; font-size: 0.8rem; color: var(--muted); }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
